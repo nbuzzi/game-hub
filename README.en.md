@@ -99,6 +99,14 @@ python texturas\re3_fondos.py extraido\RE3 emulator\textures\SLUS-00923\dumps
 powershell -ExecutionPolicy Bypass -File tools\mejorar-texturas.ps1 -Raiz emulator\textures
 ```
 
+### Resident Evil 3: fire, explosions and zombies (optional)
+
+These textures can't be taken straight from the disc: turn on **Dump Textures** in the emulator's texture options, play for a while, then run:
+
+```powershell
+python texturas\re3_efectos.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements tools\RealESRGAN
+```
+
 Use the exact name of your `.bin` file. The app's **HD textures** tab also converts anything new that shows up while you play (press **F9** in game to load it).
 
 ## Play as Venom
