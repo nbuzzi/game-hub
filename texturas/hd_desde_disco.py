@@ -18,6 +18,8 @@ from PIL import Image
 SHEET = 1024
 PAD = 8
 SCALE = 4
+# Recortes chicos (letras, iconos del marcador): la IA les inventa formas.
+PIXEL_ART_SIZE = 32
 
 
 def load(game, disc):
@@ -51,6 +53,34 @@ def bleed(rgba, steps=4):
     return rgb.astype(np.uint8)
 
 
+def scale2x(a):
+    """Agranda al doble sin inventar colores ni formas (algoritmo Scale2x)."""
+    h, w = a.shape[:2]
+    v = a.copy().view(np.uint32).reshape(h, w)
+    p = np.pad(v, 1, mode="edge")
+    up, down, left, right = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+    out = np.empty((h * 2, w * 2), dtype=np.uint32)
+    out[0::2, 0::2] = np.where((left == up) & (left != down) & (up != right), up, v)
+    out[0::2, 1::2] = np.where((up == right) & (up != left) & (right != down), right, v)
+    out[1::2, 0::2] = np.where((down == left) & (down != right) & (left != up), left, v)
+    out[1::2, 1::2] = np.where((right == down) & (right != up) & (down != left), down, v)
+    return out.view(np.uint8).reshape(h * 2, w * 2, 4)
+
+
+def is_pixel_art(a):
+    return max(a.shape[:2]) <= PIXEL_ART_SIZE and bool((a[..., 3] == 0).any())
+
+
+def save_group(target, group, rgba):
+    first = os.path.join(target, group[0])
+    Image.fromarray(rgba).save(first)
+    for other in group[1:]:
+        try:
+            os.link(first, os.path.join(target, other))
+        except OSError:
+            shutil.copyfile(first, os.path.join(target, other))
+
+
 def pack(images):
     """Acomoda por filas. Devuelve [(lamina, x, y)] en el orden de `images`."""
     order = sorted(range(len(images)), key=lambda i: -images[i].shape[0])
@@ -78,9 +108,14 @@ def main():
     unique = {}
     for name, a in pending.items():
         unique.setdefault((a.shape, a.tobytes()), (a, []))[1].append(name)
-    images = [a for a, _ in unique.values()]
-    names = [n for _, n in unique.values()]
-    print(f"{len(textures)} texturas, faltan {len(pending)} ({len(images)} imagenes distintas)", flush=True)
+    print(f"{len(textures)} texturas, faltan {len(pending)} ({len(unique)} imagenes distintas)", flush=True)
+    images, names = [], []
+    for a, group in unique.values():
+        if is_pixel_art(a):
+            save_group(target, group, scale2x(scale2x(np.ascontiguousarray(a))))
+        else:
+            images.append(a)
+            names.append(group)
     if not images:
         return
 
@@ -121,13 +156,7 @@ def main():
                 alpha = np.where(solid, np.where(semi, 128, 255), 0).astype(np.uint8)
                 rgba = np.dstack([color, alpha])
                 rgba[alpha == 0] = 0
-                first = os.path.join(target, group[0])
-                Image.fromarray(rgba).save(first)
-                for other in group[1:]:
-                    try:
-                        os.link(first, os.path.join(target, other))
-                    except OSError:
-                        shutil.copyfile(first, os.path.join(target, other))
+                save_group(target, group, rgba)
                 written += len(group)
             print(f"lamina {s + 1}/{total}", flush=True)
         print(f"listo: {written} texturas en HD")
