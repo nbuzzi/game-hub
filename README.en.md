@@ -111,7 +111,7 @@ python mods\venom_mod.py "games\Spider-Man\Spider-Man (USA).bin" mods\Venom
 
 The app then shows **Play as: Spider-Man / Venom**. Classic Spider-Man is the default.
 
-How it works: it takes the body parts and textures of the Venom boss already on the disc and mounts them on Spidey's skeleton, so he walks, jumps, fights and shoots webs without breaking apart. It also swaps the HUD portrait. The abilities are Spider-Man's.
+How it works: it takes the body parts and textures of the Venom boss already on the disc and mounts them on Spidey's skeleton, so he walks, jumps, fights and shoots webs without breaking apart. It also swaps the HUD portrait. The moves are Spider-Man's, and as his own power he has unlimited organic webbing.
 
 ## Cheats
 

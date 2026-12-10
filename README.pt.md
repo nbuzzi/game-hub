@@ -111,7 +111,7 @@ python mods\venom_mod.py "games\Spider-Man\Spider-Man (USA).bin" mods\Venom
 
 Depois o aplicativo mostra **Jogar como: Spider-Man / Venom**. O padrão é o Spider-Man clássico.
 
-Como funciona: pega as partes do corpo e as texturas do Venom que já está no disco (o chefe) e monta sobre o esqueleto do Spidey, assim ele anda, pula, luta e lança teia sem se desmontar. Também troca o retrato do marcador. Os poderes são os do Spider-Man.
+Como funciona: pega as partes do corpo e as texturas do Venom que já está no disco (o chefe) e monta sobre o esqueleto do Spidey, assim ele anda, pula, luta e lança teia sem se desmontar. Também troca o retrato do marcador. Os movimentos são os do Spider-Man, e como poder próprio ele tem teia orgânica infinita.
 
 ## Trapaças
 

@@ -111,7 +111,7 @@ python mods\venom_mod.py "games\Spider-Man\Spider-Man (USA).bin" mods\Venom
 
 Después, en la app aparece **Jugás como: Spider-Man / Venom**. Por defecto es el Spider-Man clásico.
 
-Cómo funciona: toma las piezas del cuerpo y las texturas del Venom que ya está en el disco (el jefe) y las monta sobre el esqueleto de Spidey, así camina, salta, pelea y tira telaraña sin romperse. También cambia la miniatura del marcador. Los poderes son los de Spider-Man.
+Cómo funciona: toma las piezas del cuerpo y las texturas del Venom que ya está en el disco (el jefe) y las monta sobre el esqueleto de Spidey, así camina, salta, pelea y tira telaraña sin romperse. También cambia la miniatura del marcador. Los movimientos son los de Spider-Man, y como poder propio tiene telaraña orgánica infinita.
 
 ## Trucos
 
