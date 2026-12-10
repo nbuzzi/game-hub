@@ -107,10 +107,10 @@ These textures can't be taken straight from the disc: turn on **Dump Textures** 
 python texturas\re3_efectos.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements tools\RealESRGAN
 ```
 
-The foreground layers (columns, tarps, railings) are rebuilt from the HD backgrounds you already generated. It takes several minutes:
+The foreground layers (columns, tarps, railings) of **every room** are read straight from the disc and rebuilt from the HD backgrounds you already generated, no playing needed. It takes several minutes:
 
 ```powershell
-python texturas\re3_capas.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements
+python texturas\re3_capas_disco.py extraido\RE3 emulator\textures\SLUS-00923\replacements
 ```
 
 Use the exact name of your `.bin` file. The app's **HD textures** tab also converts anything new that shows up while you play (press **F9** in game to load it).

@@ -19,9 +19,10 @@ def main():
     # transparencia que el JPG perderia: se copia tal cual.
     wanted = {}
     for n in os.listdir(source):
-        if not n.lower().endswith(".png"):
+        if not n.lower().endswith((".png", ".webp")):
             continue
-        out = os.path.splitext(n)[0] + ".jpg" if n.startswith("vram-write-") else n
+        background = n.startswith("vram-write-") and n.lower().endswith(".png")
+        out = os.path.splitext(n)[0] + ".jpg" if background else n
         wanted[out] = n
     for old in os.listdir(target):
         if old not in wanted:

@@ -107,10 +107,10 @@ Estas texturas não podem ser tiradas direto do disco: ative **Dump Textures** n
 python texturas\re3_efectos.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements tools\RealESRGAN
 ```
 
-As camadas da frente (colunas, lonas, grades) são reconstruídas a partir dos fundos HD já gerados. Leva vários minutos:
+As camadas da frente (colunas, lonas, grades) de **todos os cenários** saem direto do disco e são montadas com os fundos HD já gerados, sem precisar jogar. Leva vários minutos:
 
 ```powershell
-python texturas\re3_capas.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements
+python texturas\re3_capas_disco.py extraido\RE3 emulator\textures\SLUS-00923\replacements
 ```
 
 Use o nome exato do seu arquivo `.bin`. A aba **Texturas HD** do aplicativo também converte o que aparecer de novo enquanto você joga (no jogo, **F9** carrega).
