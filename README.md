@@ -107,6 +107,12 @@ Estas texturas no se pueden sacar directo del disco: activá **Dump Textures** e
 python texturas\re3_efectos.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements tools\RealESRGAN
 ```
 
+Las capas de adelante (columnas, lonas, barandillas) se reconstruyen a partir de los fondos HD ya generados. Tarda varios minutos:
+
+```powershell
+python texturas\re3_capas.py emulator\textures\SLUS-00923\dumps emulator\textures\SLUS-00923\replacements
+```
+
 Usá el nombre exacto de tu archivo `.bin`. Además, la pestaña **Texturas HD** de la app convierte lo nuevo que aparezca mientras jugás (dentro del juego, **F9** lo carga).
 
 ## Jugar como Venom
