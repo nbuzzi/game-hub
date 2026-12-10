@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.exe
+*.pck
+*.zip
+*.bin
+*.cue
+*.cht
+Launcher/art/
+Launcher/cheats/
+Launcher/.godot/
