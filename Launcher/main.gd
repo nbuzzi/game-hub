@@ -10,6 +10,7 @@ const TEXT := {
 	"subtitle": ["Tus clásicos, en alta definición", "Your classics, in high definition", "Seus clássicos, em alta definição"],
 	"play": ["▶  JUGAR HD", "▶  PLAY HD", "▶  JOGAR HD"],
 	"character": ["Jugás como:", "Play as:", "Jogar como:"],
+	"venom_power": ["Venom tiene telaraña orgánica: no se le acaba nunca.", "Venom has organic webbing: it never runs out.", "Venom tem teia orgânica: ela nunca acaba."],
 	"play_port": ["▶  Versión port", "▶  Native port", "▶  Versão port"],
 	"cheats": ["Trucos", "Cheats", "Trapaças"],
 	"port_cheats": ["Trucos del port", "Port cheats", "Trapaças do port"],
@@ -42,6 +43,8 @@ var converter := PC + "/mejorar-texturas.ps1"
 var venom_folder := "D:/PS1-mods/Venom"
 const SPIDERMAN := "SLUS-00875"
 const CHARACTERS := ["Spider-Man", "Venom"]
+# Poder propio de Venom: el simbionte fabrica su telaraña.
+const VENOM_CHEAT := "Infinite Webbing"
 
 var games := [
 	{
@@ -351,6 +354,8 @@ func _build_ui() -> void:
 		b.text = CHARACTERS[i]
 		b.custom_minimum_size = Vector2(124, 50)
 		b.pressed.connect(_set_character.bind(i))
+		if i == 1:
+			b.tooltip_text = t("venom_power")
 		character_box.add_child(b)
 		character_buttons.append(b)
 
@@ -488,6 +493,11 @@ func _set_character(i: int) -> void:
 	state.character = i
 	_save_state()
 	_update_character()
+	status.text = t("venom_power") if i == 1 else ""
+
+
+func _playing_venom() -> bool:
+	return int(state.character) == 1 and _find_cue(venom_folder) != ""
 
 
 func _read_cheat_names(serial: String) -> Array[String]:
@@ -576,7 +586,9 @@ func _write_emulator_cheats(serial: String) -> bool:
 		if not skipping:
 			kept.append(line)
 	var out := "\n".join(kept).strip_edges()
-	var list: Array = state.cheats.get(serial, [])
+	var list: Array = state.cheats.get(serial, []).duplicate()
+	if serial == SPIDERMAN and _playing_venom() and not VENOM_CHEAT in list:
+		list.append(VENOM_CHEAT)
 	out += "\n\n[Cheats]\nEnableCheats = %s\n" % ("true" if list.size() > 0 else "false")
 	for n in list:
 		out += "Enable = %s\n" % n
@@ -611,7 +623,7 @@ func _find_cue(folder: String) -> String:
 func _play_emulator() -> void:
 	var g: Dictionary = games[current]
 	var cue := _find_cue(g.folder)
-	if g.serial == SPIDERMAN and int(state.character) == 1 and _find_cue(venom_folder) != "":
+	if g.serial == SPIDERMAN and _playing_venom():
 		cue = _find_cue(venom_folder)
 	if cue == "":
 		status.text = t("no_disc") % g.folder
